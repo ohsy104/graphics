@@ -99,7 +99,7 @@
     <h2>1. 테스트 사진 넣기</h2>
     <div class="hint">테스트 이미지 일괄 업로드 (여러 장 선택)<br>
       파일 이름의 밑줄 앞부분이 실제 클래스예요. 예) 열대기후_01.jpg, 온대_02.png<br>
-      확신도가 75% 미만이면 「불확실」로 분류하고 오답으로 계산해요.</div>
+      확신도가 70% 미만이면 「불확실」로 분류하고 오답으로 계산해요.</div>
     <div class="file-box"><input type="file" id="files" accept="image/*" multiple></div>
     <div class="btn-row">
       <button id="runBtn" disabled>모델 성능 평가 실행</button>
@@ -139,7 +139,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
 <script>
 /* ===== 설정 ===== */
-const THRESHOLD = 0.75;          // 이 값 미만이면 「불확실」
+const THRESHOLD = 0.70;          // 이 값 미만이면 「불확실」
 const UNSURE = "불확실";
 // 모델 위치를 위에서부터 차례로 시도 (같은 폴더 → models/my-model → 티처블머신 서버)
 const BASES = [
@@ -212,7 +212,7 @@ async function runEvaluation() {
       const img = await loadImage(url);
       const preds = await model.predict(img);      // 클래스별 확률
       const top = preds.reduce((a, b) => (b.probability > a.probability ? b : a));
-      // 75% 미만이면 불확실
+      // 70% 미만이면 불확실
       const pred = top.probability < THRESHOLD ? UNSURE : top.className;
       results.push({
         name: file.name, actual, pred, conf: top.probability, top: top.className,
